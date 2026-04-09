@@ -4,7 +4,10 @@ const startButton = document.getElementById("startApp");
 // evento click del botón
 startButton.addEventListener("click", () => {
 
-    // mensaje en consola para verificar funcionamiento
-    console.log("La aplicación ha iniciado");
+    // solicitar número
+     let numero = prompt("Ingresa un número");
+
+     // mostrar el número en la consola
+     console.log("Número ingresado:", numero);
 
 });
