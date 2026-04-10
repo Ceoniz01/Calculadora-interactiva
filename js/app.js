@@ -1,3 +1,9 @@
+// FUNCIONES
+// función de suma
+function sumar(a, b) {
+    return a + b;
+}
+
 // botón iniciar aplicación
 const startButton = document.getElementById("startApp");
 
@@ -21,6 +27,7 @@ startButton.addEventListener("click", () => {
     } else {
     // número correcto
     console.log("Número válido:", numero1);
+    return;
     }
 
     // NÚMERO 2
@@ -34,13 +41,16 @@ startButton.addEventListener("click", () => {
 
     // verificar si es un número 2 es válido
     if (isNaN(numero2)) {
-        // mensaje de error número 2
-        console.log("Error: el segundo número no es válido");
-        return;
+    
+    // mensaje de error número 2
+    console.log("Error: el segundo número no es válido");
+    return;
     }
 
-    // mostrar ambos números
-    console.log("Número 1:", numero1);
-    console.log("Número 2:", numero2);
+    // comando de que sume los numeros 1 y 2
+    let resultado = sumar(numero1, numero2);
+
+    // resultado de la suma
+    console.log("Resultado de la suma:", resultado);
 
 });
