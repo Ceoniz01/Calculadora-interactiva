@@ -17,6 +17,15 @@ function multiplicar(a, b) {
     return a * b;
 }
 
+// función dividir
+function dividir(a, b) {
+   if (b === 0) {
+            alert("No se puede dividir por 0");
+            return null;
+        }
+        return a / b;
+    }
+
 // APLICACIÓN CALCULADORA INTERACTIVA
 // botón iniciar aplicación
 const startButton = document.getElementById("startApp");
@@ -65,7 +74,7 @@ startButton.addEventListener("click", () => {
     }
 
     // Escoger la operación
-    let operacion = prompt("Elige operación: +, -, *");
+    let operacion = prompt("Elige operación: +, -, *, /");
 
     // En caso de que la operación sea inválida
     if (operacion === null) {
@@ -88,6 +97,11 @@ startButton.addEventListener("click", () => {
 
         case "*":
             resultado = multiplicar(numero1, numero2);
+            break;
+
+        case "/":
+            resultado = dividir(numero1, numero2);
+            if (resultado === null) return;
             break;
 
         default:
