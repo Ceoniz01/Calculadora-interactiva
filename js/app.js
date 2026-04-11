@@ -36,8 +36,11 @@ startButton.addEventListener("click", () => {
     // verificar si es un número válido
     if (isNaN(numero1)) {
       // mensaje de error
-      console.log("Error: Debes ingresar un número válido");
+      alert("Número no válido");
       return;
+
+    // reemplazar coma por punto para que el valor sea válido
+    input = input.replace(",", ".");
 
     } else {
     // número correcto
@@ -57,12 +60,18 @@ startButton.addEventListener("click", () => {
     if (isNaN(numero2)) {
     
     // mensaje de error número 2
-    console.log("Error: el segundo número no es válido");
+    alert("Operación cancelada, número no válido");
     return;
     }
 
-   // Escoger la operación
+    // Escoger la operación
     let operacion = prompt("Elige operación: +, -, *");
+
+    // En caso de que la operación sea inválida
+    if (operacion === null) {
+        alert("Operación cancelada");
+        return;
+    }
 
     let resultado;
 
@@ -82,12 +91,12 @@ startButton.addEventListener("click", () => {
             break;
 
         default:
-            console.log("Operación no válida");
+            alert("Operación no válida");
             return;
     }
 
     // mostrar resultado
-    console.log("Resultado:", resultado);
+    alert(`${numero1} ${operacion} ${numero2} = ${resultado}`);
 
     // mostrar historial objetos
     let operacionObj = {
