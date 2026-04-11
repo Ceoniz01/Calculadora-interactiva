@@ -89,10 +89,18 @@ startButton.addEventListener("click", () => {
     // mostrar resultado
     console.log("Resultado:", resultado);
 
+    // mostrar historial objetos
+    let operacionObj = {
+        numero1: numero1,
+        numero2: numero2,
+        operacion: operacion,
+        resultado: resultado
+    };
+
     // guardar en historial
-    historial.push(resultado);
+    historial.push(operacionObj);
 
     // mostrar historial
-    console.log("Historial de resultados:", historial);
+    console.log("Historial completo:", historial);
 
 });
