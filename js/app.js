@@ -4,30 +4,41 @@ function sumar(a, b) {
     return a + b;
 }
 
+// función resta
+function restar(a, b) {
+    return a - b;
+}
+
+// función multiplicar
+function multiplicar(a, b) {
+    return a * b;
+}
+
+// APLICACIÓN CALCULADORA INTERACTIVA
 // botón iniciar aplicación
 const startButton = document.getElementById("startApp");
 
 // evento click del botón
 startButton.addEventListener("click", () => {
 
-    // solicitar número
+    // solicitar número 1
     let input = prompt("Ingresa un número");
 
     // reemplazar coma por punto para que el valor sea válido
     input = input.replace(",", ".");
     
-    // convertir el valor a número
+    // convertir el valor a número 1
     let numero1 = Number(input);
 
     // verificar si es un número válido
     if (isNaN(numero1)) {
       // mensaje de error
       console.log("Error: Debes ingresar un número válido");
+      return;
 
     } else {
     // número correcto
     console.log("Número válido:", numero1);
-    return;
     }
 
     // NÚMERO 2
@@ -47,10 +58,32 @@ startButton.addEventListener("click", () => {
     return;
     }
 
-    // comando de que sume los numeros 1 y 2
-    let resultado = sumar(numero1, numero2);
+   // Escoger la operación
+    let operacion = prompt("Elige operación: +, -, *");
 
-    // resultado de la suma
-    console.log("Resultado de la suma:", resultado);
+    let resultado;
+
+    // switch
+    switch (operacion) {
+
+        case "+":
+            resultado = sumar(numero1, numero2);
+            break;
+
+        case "-":
+            resultado = restar(numero1, numero2);
+            break;
+
+        case "*":
+            resultado = multiplicar(numero1, numero2);
+            break;
+
+        default:
+            console.log("Operación no válida");
+            return;
+    }
+
+    // mostrar resultado
+    console.log("Resultado:", resultado);
 
 });
