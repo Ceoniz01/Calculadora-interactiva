@@ -1,3 +1,6 @@
+// HISTORIAL
+let historial = [];
+
 // FUNCIONES
 // función de suma
 function sumar(a, b) {
@@ -85,5 +88,11 @@ startButton.addEventListener("click", () => {
 
     // mostrar resultado
     console.log("Resultado:", resultado);
+
+    // guardar en historial
+    historial.push(resultado);
+
+    // mostrar historial
+    console.log("Historial de resultados:", historial);
 
 });
